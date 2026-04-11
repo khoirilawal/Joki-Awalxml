@@ -1,0 +1,998 @@
+/* =================================================
+   ROOT VARIABLE (WARNA & TEMA)
+================================================= */
+:root{
+  --bg:#020617;
+  --bg-2:#05070d;
+  --text:#eaeaea;
+  --neon:#00f7ff;
+  --neon2:#7a5cff;
+}
+
+/* =================================================
+   GLOBAL
+================================================= */
+body{
+  margin:0;
+  background:radial-gradient(circle at top,var(--bg-2),var(--bg));
+  color:var(--text);
+  font-family:'Poppins','Segoe UI',sans-serif;
+  transition:.3s;
+}
+
+/* =================================================
+   MODE TOGGLE (OPSIONAL)
+================================================= */
+.mode-toggle{
+  position:fixed;
+  top:55px;
+  right:15px;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  border:none;
+  border-radius:50%;
+  padding:10px;
+  color:#000;
+  cursor:pointer;
+  z-index:1001;
+  box-shadow:0 0 15px var(--neon);
+}
+
+/* =================================================
+   HERO SECTION (WRAPPER)
+================================================= */
+.hero{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(120deg,#0f0c29,#302b63,#24243e);
+  background-size:300% 300%;
+  animation:bgMove 10s infinite alternate;
+}
+
+/* animasi background */
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  100%{background-position:100% 50%;}
+}
+
+/* =================================================
+   HERO VIDEO BACKGROUND
+================================================= */
+.hero video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:1;
+}
+
+/* =================================================
+   PARTICLES (EFEK TITIK)
+================================================= */
+.particles::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(#fff 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:.08;
+  animation:particleMove 20s linear infinite;
+  z-index:2;
+}
+
+@keyframes particleMove{
+  from{background-position:0 0;}
+  to{background-position:200px 200px;}
+}
+
+/* =================================================
+   SCANLINE (EFEK GAMING)
+================================================= */
+.scanline{
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.03),
+    rgba(255,255,255,.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  z-index:3;
+  pointer-events:none;
+}
+
+/* =================================================
+   OVERLAY KONTEN HERO
+================================================= */
+.overlay{
+  position:relative;
+  z-index:4;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle at center,
+    rgba(0,0,0,.4),
+    rgba(0,0,0,.8)
+  );
+}
+
+/* =================================================
+   HERO TEXT
+================================================= */
+.hero-title{
+  font-size:clamp(2.2rem,5vw,4rem);
+  letter-spacing:2px;
+  animation:floatText 4s ease-in-out infinite;
+}
+
+.hero-sub{
+  opacity:.85;
+  margin-bottom:20px;
+}
+
+/* animasi teks melayang */
+@keyframes floatText{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* =================================================
+   BADGE PROMO
+================================================= */
+.badge-promo{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  color:#000;
+  padding:6px 16px;
+  border-radius:20px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+
+/* badge BEST SELLER */
+.badge-promo.best{
+  background:linear-gradient(45deg,#ff004c,#ff9900);
+  box-shadow:0 0 20px rgba(255,0,76,.8);
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* =================================================
+   NEON TEXT
+================================================= */
+.neon{
+  color:var(--neon);
+  text-shadow:0 0 15px rgba(0,247,255,.8);
+}
+
+/* =================================================
+   BUTTON
+================================================= */
+.cta-group{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.btn-neon{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  color:#000;
+  border:none;
+  padding:14px 34px;
+  border-radius:40px;
+  font-weight:600;
+  box-shadow:0 0 25px rgba(0,247,255,.6);
+  transition:.3s;
+}
+
+.btn-neon:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 0 45px rgba(122,92,255,.9);
+}
+
+.btn-outline{
+  border:2px solid var(--neon);
+  padding:14px 34px;
+  border-radius:40px;
+  color:var(--neon);
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn-outline:hover{
+  background:var(--neon);
+  color:#000;
+}
+
+/* =================================================
+   ORDER SECTION
+================================================= */
+.order-section{
+  padding:80px 15px;
+}
+
+.order-box{
+  max-width:450px;
+  margin:auto;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(0,0,0,.7);
+}
+
+.order-box input,
+.order-box select{
+  margin-bottom:12px;
+}
+
+/* =================================================
+   PRICE
+================================================= */
+.price-box{
+  display:flex;
+  justify-content:space-between;
+  color:var(--neon);
+  font-weight:600;
+  margin:15px 0;
+}
+
+/* animasi harga berubah */
+.price-glow{
+  animation:glow .3s ease;
+}
+
+@keyframes glow{
+  from{
+    transform:scale(1.1);
+    text-shadow:0 0 25px var(--neon);
+  }
+  to{
+    transform:scale(1);
+    text-shadow:none;
+  }
+}
+
+/* =================================================
+   ORDER METHOD
+================================================= */
+.order-method{
+  display:flex;
+  gap:10px;
+  margin:15px 0;
+}
+
+.order-method label{
+  flex:1;
+  border:2px solid var(--neon);
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.order-method label:hover{
+  background:var(--neon);
+  color:#000;
+}
+
+/* =================================================
+   FORM FOCUS
+================================================= */
+.order-box input:focus,
+.order-box select:focus{
+  box-shadow:0 0 12px var(--neon);
+  border-color:var(--neon);
+}
+
+/* =================================================
+   BUTTON DISABLED
+================================================= */
+button:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+
+/* =================================================
+   WHATSAPP FLOAT BUTTON
+================================================= */
+.wa-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:60px;
+  height:60px;
+  background:#25D366;
+  color:#fff;
+  font-size:26px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 25px rgba(37,211,102,.8);
+  z-index:999;
+  transition:transform .3s;
+}
+
+.wa-float:hover{
+  transform:scale(1.1);
+}
+
+/* =================================================
+   FOOTER
+================================================= */
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:.7;
+  font-size:.9rem;
+}
+
+/* =========================
+   IDLE USER REMINDER
+========================= */
+#idleReminder{
+  position:fixed;
+  bottom:100px;
+  right:25px;
+  background:rgba(0,0,0,.85);
+  color:#fff;
+  padding:14px 16px;
+  border-radius:12px;
+  font-size:.9rem;
+  box-shadow:0 0 20px rgba(0,247,255,.6);
+  opacity:0;
+  transform:translateY(20px);
+  pointer-events:none;
+  transition:.4s;
+  z-index:999;
+}
+
+#idleReminder a{
+  color:var(--neon);
+  text-decoration:none;
+  font-weight:600;
+}
+
+#idleReminder.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+/* =====================
+   GLITCH TEXT EFFECT
+===================== */
+
+/* container utama teks */
+.glitch{
+  position:relative;
+  color:var(--neon);
+  animation:glitch-skew 1.5s infinite linear alternate-reverse;
+}
+
+/* layer glitch kiri */
+.glitch::before{
+  content:attr(data-text);
+  position:absolute;
+  left:2px;
+  top:0;
+  color:#ff004c;
+  background:transparent;
+  overflow:hidden;
+  clip-path:inset(0 0 0 0);
+  animation:glitch-left 2s infinite linear alternate-reverse;
+}
+
+/* layer glitch kanan */
+.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  left:-2px;
+  top:0;
+  color:#00f7ff;
+  background:transparent;
+  overflow:hidden;
+  clip-path:inset(0 0 0 0);
+  animation:glitch-right 1.5s infinite linear alternate-reverse;
+}
+
+/* animasi kiri */
+@keyframes glitch-left{
+  0%{ clip-path:inset(20% 0 60% 0); }
+  20%{ clip-path:inset(10% 0 70% 0); }
+  40%{ clip-path:inset(40% 0 30% 0); }
+  60%{ clip-path:inset(80% 0 5% 0); }
+  80%{ clip-path:inset(50% 0 40% 0); }
+  100%{ clip-path:inset(0 0 0 0); }
+}
+
+/* animasi kanan */
+@keyframes glitch-right{
+  0%{ clip-path:inset(60% 0 20% 0); }
+  25%{ clip-path:inset(30% 0 50% 0); }
+  50%{ clip-path:inset(10% 0 80% 0); }
+  75%{ clip-path:inset(70% 0 10% 0); }
+  100%{ clip-path:inset(0 0 0 0); }
+}
+
+/* sedikit goyang biar lebih hidup */
+@keyframes glitch-skew{
+  0%{ transform:skew(0deg); }
+  50%{ transform:skew(1deg); }
+  100%{ transform:skew(-1deg); }
+}
+
+/* =====================
+   GLITCH TEXT (STABLE)
+===================== */
+
+.glitch{
+  position:relative;
+  display:inline-block;
+}
+
+/* layer merah */
+.glitch::before{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  color:#ff004c;
+  z-index:-1;
+  animation:glitch-red 2.5s infinite linear;
+}
+
+/* layer biru */
+.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  color:#00f7ff;
+  z-index:-2;
+  animation:glitch-blue 3s infinite linear;
+}
+
+@keyframes glitch-red{
+  0%{ transform:translate(0); opacity:.7; }
+  20%{ transform:translate(-2px,2px); }
+  40%{ transform:translate(-1px,-1px); }
+  60%{ transform:translate(1px,2px); }
+  80%{ transform:translate(2px,-1px); }
+  100%{ transform:translate(0); opacity:.7; }
+}
+
+@keyframes glitch-blue{
+  0%{ transform:translate(0); opacity:.6; }
+  20%{ transform:translate(2px,-2px); }
+  40%{ transform:translate(1px,1px); }
+  60%{ transform:translate(-1px,-2px); }
+  80%{ transform:translate(-2px,1px); }
+  100%{ transform:translate(0); opacity:.6; }
+}
+
+/* =========================
+   GLITCH TEXT — PRO LEVEL
+========================= */
+
+.glitch-pro{
+  position:relative;
+  display:inline-block;
+}
+
+/* layer merah */
+.glitch-pro::before{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  color:#ff004c;
+  z-index:-1;
+  opacity:.7;
+  animation:glitch-idle-red 3s infinite linear;
+}
+
+/* layer biru */
+.glitch-pro::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  color:#00f7ff;
+  z-index:-2;
+  opacity:.6;
+  animation:glitch-idle-blue 3.5s infinite linear;
+}
+
+/* idle glitch (halus, aman) */
+@keyframes glitch-idle-red{
+  0%,100%{ transform:translate(0); }
+  20%{ transform:translate(-1px,1px); }
+  40%{ transform:translate(-2px,-1px); }
+  60%{ transform:translate(1px,2px); }
+  80%{ transform:translate(2px,-1px); }
+}
+
+@keyframes glitch-idle-blue{
+  0%,100%{ transform:translate(0); }
+  20%{ transform:translate(1px,-1px); }
+  40%{ transform:translate(2px,1px); }
+  60%{ transform:translate(-1px,-2px); }
+  80%{ transform:translate(-2px,1px); }
+}
+
+/* =========================
+   GLITCH BURST (RANDOM)
+========================= */
+
+.glitch-pro.burst::before{
+  animation:glitch-burst .2s steps(2) infinite;
+}
+
+.glitch-pro.burst::after{
+  animation:glitch-burst .15s steps(2) infinite reverse;
+}
+
+@keyframes glitch-burst{
+  0%{ transform:translate(0); }
+  25%{ transform:translate(-4px,2px); }
+  50%{ transform:translate(4px,-2px); }
+  75%{ transform:translate(-2px,-4px); }
+  100%{ transform:translate(0); }
+}
+
+/* =========================
+   HOVER BOOST
+========================= */
+
+.glitch-pro:hover::before,
+.glitch-pro:hover::after{
+  animation-duration:.15s;
+}
+
+/* =========================
+   GLITCH AKTIF SAAT SCROLL
+========================= */
+
+.glitch-pro.scroll-active::before{
+  animation-duration:.12s;
+}
+
+.glitch-pro.scroll-active::after{
+  animation-duration:.1s;
+}
+
+/* =========================
+   GLITCH PRO ++ (STRONG)
+========================= */
+
+.glitch-pro{
+  position: relative;
+  color:#fff;
+  z-index:5;
+  text-shadow:0 0 25px rgba(0,247,255,.6); /* tetap neon */
+}
+
+/* layer glitch */
+.glitch-pro::before,
+.glitch-pro::after{
+  content: attr(data-text);
+  position:absolute;
+  inset:0;
+  font-weight:inherit;
+  pointer-events:none;
+}
+
+/* MERAH */
+.glitch-pro::before{
+  color:#ff004c;
+  z-index:-1;
+  opacity:.9;              /* ⬅ diperkuat */
+}
+
+/* BIRU */
+.glitch-pro::after{
+  color:#00fff9;
+  z-index:-2;
+  opacity:.9;              /* ⬅ diperkuat */
+}
+
+/* aktif saat scroll */
+.glitch-pro.scroll-active::before{
+  animation: glitchStrong .12s infinite;
+}
+.glitch-pro.scroll-active::after{
+  animation: glitchStrong .09s infinite reverse;
+}
+
+@keyframes glitchStrong{
+  0%{ transform:translate(0); }
+  15%{ transform:translate(-6px,3px); }
+  30%{ transform:translate(6px,-3px); }
+  45%{ transform:translate(-5px,-4px); }
+  60%{ transform:translate(5px,4px); }
+  75%{ transform:translate(-3px,6px); }
+  100%{ transform:translate(0); }
+}
+
+/* =========================
+   TRUST SECTION
+========================= */
+.trust-card{
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(0,247,255,.15);
+  padding: 25px 15px;
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  transition: .3s;
+  box-shadow: 0 0 20px rgba(0,0,0,.25);
+}
+
+.trust-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(0,247,255,.25);
+}
+
+.trust-card h2{
+  color: var(--neon);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.trust-card p{
+  margin: 0;
+  opacity: .85;
+}
+
+/* =========================
+   FEATURE SECTION
+========================= */
+.feature-card{
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(122,92,255,.15);
+  padding: 25px 18px;
+  border-radius: 18px;
+  min-height: 220px;
+  transition: .3s;
+  box-shadow: 0 0 20px rgba(0,0,0,.25);
+}
+
+.feature-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 0 28px rgba(122,92,255,.35);
+}
+
+.feature-card i{
+  font-size: 2rem;
+  color: var(--neon);
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.feature-card h5{
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.feature-card p{
+  font-size: .95rem;
+  opacity: .8;
+}
+
+/* =========================
+   STEPS SECTION
+========================= */
+.step-card{
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(0,247,255,.12);
+  padding: 30px 20px;
+  border-radius: 18px;
+  transition: .3s;
+  height: 100%;
+  box-shadow: 0 0 20px rgba(0,0,0,.25);
+}
+
+.step-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(0,247,255,.25);
+}
+
+.step-number{
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,var(--neon),var(--neon2));
+  color: #000;
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: 0 0 18px rgba(0,247,255,.45);
+}
+
+/* =========================
+   FAQ SECTION
+========================= */
+.custom-accordion .accordion-item{
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(0,247,255,.12);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.custom-accordion .accordion-button{
+  background: rgba(255,255,255,.03);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.custom-accordion .accordion-button:not(.collapsed){
+  background: rgba(0,247,255,.08);
+  color: var(--neon);
+}
+
+.custom-accordion .accordion-button:focus{
+  box-shadow: none !important;
+  border: none;
+}
+
+.custom-accordion .accordion-body{
+  background: rgba(0,0,0,.25);
+  color: #ddd;
+}
+
+.custom-accordion .accordion-button::after{
+  filter: brightness(0) invert(1);
+}
+/* =========================
+   SECTION TITLE
+========================= */
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(0,255,255,0.5);
+}
+
+/* =========================
+   GLASS BOX / DESKRIPSI
+========================= */
+.glass-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0,255,255,0.08);
+  color: #fff;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+.search-box {
+  max-width: 700px;
+  position: relative;
+}
+
+.search-box i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00f7ff;
+  font-size: 1.1rem;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 18px 14px 50px;
+  border: 1px solid rgba(0,255,255,0.25);
+  border-radius: 14px;
+  outline: none;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+.search-box input::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+.search-box input:focus {
+  border-color: #00f7ff;
+  box-shadow: 0 0 18px rgba(0,247,255,0.25);
+}
+
+/* =========================
+   SERVICE CARD
+========================= */
+.service-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 24px;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition: 0.35s ease;
+  box-shadow: 0 0 18px rgba(0,255,255,0.05);
+}
+
+.service-box:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0,255,255,0.4);
+  box-shadow: 0 0 25px rgba(0,255,255,0.18);
+}
+
+.service-icon {
+  font-size: 2rem;
+  color: #00f7ff;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+/* =========================
+   PAYMENT BOX
+========================= */
+.payment-box {
+  background: linear-gradient(145deg, rgba(0,255,255,0.08), rgba(255,255,255,0.04));
+  border: 1px solid rgba(0,255,255,0.18);
+  border-radius: 20px;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,255,255,0.08);
+}
+
+.payment-icon {
+  font-size: 2.5rem;
+  color: #00f7ff;
+}
+
+.dana-number {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #00f7ff;
+  letter-spacing: 1px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* =========================
+   SOCIAL BOX
+========================= */
+.social-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  color: #fff;
+  transition: 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.social-box:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,255,255,0.35);
+  box-shadow: 0 0 22px rgba(0,255,255,0.15);
+}
+
+.social-icon {
+  font-size: 2rem;
+  color: #00f7ff;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.paket-combo-card{
+  background: rgba(0,255,255,.05);
+  border:1px solid rgba(0,255,255,.15);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+}
+.paket-combo-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(0,255,255,0.25);
+}
+.rank-logo{
+  margin-bottom:10px;
+}
+/* =========================
+   PAKET COMBO PRO STYLE
+========================= */
+
+.paket-combo-card{
+  position: relative;
+  overflow: hidden;
+}
+
+/* efek glow hover */
+.paket-combo-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(0,255,255,.2),transparent);
+  opacity:0;
+  transition:.4s;
+}
+
+.paket-combo-card:hover::before{
+  opacity:1;
+}
+
+/* BEST DEAL BADGE */
+.paket-combo-card.best::after{
+  content:"BEST DEAL";
+  position:absolute;
+  top:10px;
+  right:-35px;
+  background:#ff004c;
+  color:#fff;
+  padding:5px 40px;
+  font-size:12px;
+  transform:rotate(45deg);
+  box-shadow:0 0 15px rgba(255,0,76,.8);
+}
+
+/* LIVE ORDER */
+
+#liveOrder{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  background:rgba(0,0,0,.85);
+  padding:12px 15px;
+  border-radius:10px;
+  color:#fff;
+  font-size:.85rem;
+  box-shadow:0 0 15px rgba(0,255,255,.4);
+  opacity:0;
+  transform:translateY(20px);
+  transition:.4s;
+  z-index:999;
+}
+
+#liveOrder.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/*NOTIFFF*/
+
+#notif{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#00f7ff;
+  color:#000;
+  padding:10px 15px;
+  border-radius:8px;
+  font-weight:bold;
+  opacity:0;
+  transform:translateY(-20px);
+  transition:.3s;
+}
+
+#notif.show{
+  opacity:1;
+  transform:translateY(0);
+}
